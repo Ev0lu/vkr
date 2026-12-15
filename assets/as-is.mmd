@@ -1,0 +1,21 @@
+%%{init: {"themeCSS": ".finalPoint circle:nth-of-type(2) { fill: #202020 !important; }"}}%%
+flowchart TB
+    start((" "))
+    design["Подготовленный набор дизайн-макетов<br/>Начальное условие сборки"]
+    inspect("Контент-менеджер: разобрать<br/>компоненты, состояния и ресурсы")
+    build("Контент-менеджер: собрать блоки,<br/>перенести тексты и изображения")
+    responsive("Контент-менеджер: настроить<br/>адаптивы и локализацию")
+    review("Проверяющий: сравнить<br/>страницу с макетами")
+    decision{"Есть<br/>расхождения?"}
+    fix("Контент-менеджер:<br/>найти и исправить параметры")
+    handoff("Специалист: принять конфигурацию<br/>и передать для размещения")
+    finish(((" ")))
+    start --> design --> inspect --> build --> responsive --> review --> decision
+    decision -->|"[да]"| fix --> review
+    decision -->|"[нет]"| handoff --> finish
+    classDef action fill:#fff,color:#202020,stroke:#343a40;
+    classDef point fill:#202020,stroke:#202020;
+    class design,inspect,build,responsive,review,fix,handoff action;
+    classDef finalPoint fill:#fff,stroke:#202020;
+    class start point;
+    class finish finalPoint;

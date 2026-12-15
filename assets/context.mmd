@@ -1,0 +1,24 @@
+flowchart TB
+    author["Специалист по сборке<br/>«Person»<br/>Задаёт исходники и принимает результат"]
+    system["Система автосборки CMS-страниц<br/>«Software System»<br/>Адаптеры, работа агента, проверки и файлы результата"]
+    design["Figma<br/>«External Software System»<br/>Дерево макета и эталонные изображения"]
+    model["Разрешённый сервис модели ИИ<br/>«External Software System»<br/>Анализ изображений и предложения JSON"]
+    preview["Среда предварительного просмотра CMS<br/>«External Software System»<br/>Неизменяемые компоненты страницы"]
+    resources["Хранилище медиа и сервис локализации<br/>«External Software Systems»<br/>Постоянные URL и переводы"]
+    cms["Редактор CMS<br/>«External Software System»<br/>Импорт и публикация страницы оператором"]
+    author -->|"Фреймы, варианты, исходные переводы"| system
+    system -->|"Конфигурация и отчёт приёмки"| author
+    design -->|"JSON и PNG через API"| system
+    system -->|"Разрешённый контекст, скриншоты"| model
+    model -->|"Замечания и правки"| system
+    system -->|"JSON и состояние просмотра"| preview
+    preview -->|"Рендер и скриншоты"| system
+    system -->|"Ресурсы: отдельное применение плана"| resources
+    resources -->|"URL и результаты операций"| system
+    author -->|"Проверенный JSON; отдельная операция"| cms
+    classDef person fill:#183b56,color:#fff,stroke:#183b56;
+    classDef target fill:#e9f1fb,color:#172b4d,stroke:#315b86,stroke-width:2px;
+    classDef external fill:#f4f4f4,color:#202020,stroke:#777;
+    class author person;
+    class system target;
+    class design,model,preview,resources,cms external;

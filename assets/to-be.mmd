@@ -1,0 +1,40 @@
+%%{init: {"themeCSS": ".finalPoint circle:nth-of-type(2) { fill: #202020 !important; }"}}%%
+flowchart TB
+    start((" "))
+    design["Подготовленный набор дизайн-макетов<br/>Начальное условие сборки"]
+    scope("Агент и специалист: выбрать фреймы,<br/>варианты и допустимый контекст — FR-01")
+    skeleton("CLI: сохранить исходник, собрать<br/>и объединить блоки — FR-02…FR-05")
+    valid{"JSON соответствует<br/>контракту? — FR-06"}
+    repair("Агент: исправить JSON<br/>по диагностике и исходнику — FR-08")
+    visual("Агент: сравнить каждый блок и состояние<br/>при одинаковых ширине и DPR — FR-07")
+    difference{"Есть незакрытое<br/>расхождение?"}
+    correction("Агент: уточнить данные и исправить JSON;<br/>ограничения согласовать со специалистом")
+    compact("CLI по вызову агента: компактизировать<br/>готовый JSON и повторить валидацию — FR-09")
+    finalValid{"Финальный JSON<br/>валиден?"}
+    fresh("Агент: повторить полный набор<br/>визуальных проверок финального JSON")
+    freshValid{"Есть расхождения<br/>после финального рендера?"}
+    independent("Независимый ревьюер: проверить<br/>финал без выводов сборщика")
+    accepted{"Существенные замечания<br/>закрыты?"}
+    plan("CLI по вызову агента: подготовить<br/>и проверить локальный план выгрузки — FR-10")
+    planValid{"В плане нет<br/>блокирующих ошибок?"}
+    finishWork("Специалист: принять JSON, отчёт и план;<br/>применение плана отдельно — FR-10")
+    finish(((" ")))
+    start --> design --> scope --> skeleton --> valid
+    valid -->|"[нет]"| repair --> valid
+    valid -->|"[да]"| visual --> difference
+    difference -->|"[да]"| correction --> valid
+    difference -->|"[нет]"| compact --> finalValid
+    finalValid -->|"[нет]"| repair
+    finalValid -->|"[да]"| fresh --> freshValid
+    freshValid -->|"[да]"| correction
+    freshValid -->|"[нет]"| independent --> accepted
+    accepted -->|"[нет]"| correction
+    accepted -->|"[да]"| plan --> planValid
+    planValid -->|"[нет]"| correction
+    planValid -->|"[да]"| finishWork --> finish
+    classDef action fill:#fff,color:#202020,stroke:#343a40;
+    classDef point fill:#202020,stroke:#202020;
+    class design,scope,skeleton,repair,visual,correction,compact,fresh,independent,plan,finishWork action;
+    classDef finalPoint fill:#fff,stroke:#202020;
+    class start point;
+    class finish finalPoint;

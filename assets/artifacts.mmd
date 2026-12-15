@@ -1,0 +1,63 @@
+classDiagram
+    direction TB
+    class SourceSnapshot {
+        +sourceRevision
+        +selectedFrames
+        +imageMap
+        +readOnly
+    }
+    class SourceNode {
+        +nodeId
+        +type
+        +properties
+        +geometry
+    }
+    class PagePayload {
+        +pageParameters
+        +blocks
+        +translationRecords
+    }
+    class Block {
+        +componentType
+        +parameters
+        +children
+    }
+    class BuildContext {
+        +variants
+        +bindings
+        +diagnostics
+    }
+    class Binding {
+        +sourceNodeIds
+        +outputPath
+        +adapterOwner
+    }
+    class ResourceReference {
+        +kind
+        +key
+        +language
+        +density
+    }
+    class ReviewCase {
+        +blockPath
+        +widthAndDPR
+        +localeAndDomain
+        +interactionState
+    }
+    class ReviewFinding {
+        +observedDifference
+        +proposedChange
+        +verificationStatus
+    }
+    SourceSnapshot "0..1" *-- "1..*" SourceNode : выбранные корневые узлы
+    SourceNode "0..1" *-- "0..*" SourceNode : вложенность
+    PagePayload "0..1" *-- "1..*" Block : корневые блоки страницы
+    Block "0..1" *-- "0..*" Block : дочерние блоки
+    Block "0..*" --> "0..*" ResourceReference : использует
+    BuildContext "1" *-- "0..*" Binding : соответствия
+    BuildContext --> SourceSnapshot : описывает исходник
+    BuildContext --> PagePayload : относится к сборке
+    Binding --> SourceNode : источник
+    Binding --> Block : результат
+    ReviewCase --> Block : проверяет
+    ReviewCase "1" *-- "0..*" ReviewFinding : замечания
