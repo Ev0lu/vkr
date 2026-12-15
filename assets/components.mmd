@@ -1,0 +1,29 @@
+flowchart TB
+    agent["Среда агента<br/>«External Container»<br/>Вызывает нужную команду"]
+    files[("Артефакты сборки<br/>«External Container»")]
+    contract["Контракты CMS-компонентов<br/>«Read-only dependency»<br/>Не изменяются при сборке — NFR-01"]
+    subgraph boundary["Контейнер: CLI — компоненты TypeScript"]
+        commands["Точки входа команд<br/>«Component»<br/>Явные параметры и режимы"]
+        input["Получение исходников<br/>«Component»<br/>Figma API или сохранённый JSON — FR-02"]
+        adapters["Реестр и адаптеры-владельцы<br/>«Component»<br/>Дерево параметров и чтение узлов — FR-03"]
+        merge["Объединение адаптивов<br/>«Component»<br/>Разрешённые поля, совместимость — FR-04"]
+        result["Формирование черновика и контекста<br/>«Component»<br/>Привязки после объединения — FR-08"]
+        compact["Компактизация готового JSON<br/>«Component»<br/>Сохранение правок агента — FR-09"]
+        validation["Валидатор результата<br/>«Component»<br/>Типы, композиция, медиа — FR-06"]
+        upload["Подготовка и применение выгрузки<br/>«Component»<br/>Отдельный план и ошибки операций — FR-10"]
+    end
+    agent --> commands
+    commands --> input --> adapters --> merge --> result
+    result --> validation
+    commands --> compact --> validation
+    commands --> upload
+    input -->|"Snapshot"| files
+    result -->|"Черновик и контекст"| files
+    files -->|"Исправленный JSON"| compact
+    files -->|"JSON и карты ресурсов"| upload
+    validation -.->|"Проверяет соответствие"| contract
+    adapters -.->|"Следуют контракту"| contract
+    classDef internal fill:#e9f1fb,color:#172b4d,stroke:#315b86;
+    classDef external fill:#f4f4f4,color:#202020,stroke:#777;
+    class commands,input,adapters,merge,result,compact,validation,upload internal;
+    class agent,files,contract external;

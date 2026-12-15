@@ -1,0 +1,24 @@
+flowchart TB
+    operator["Специалист<br/>«Person»"]
+    figma["Figma API<br/>«External System»"]
+    llm["Разрешённый сервис модели<br/>«External System»"]
+    preview["Предпросмотр CMS в браузере<br/>«External System»<br/>Фиксированная библиотека компонентов"]
+    services["Медиа и локализация<br/>«External Systems»"]
+    subgraph boundary["Система автосборки — граница рабочего процесса"]
+        agent["Среда ИИ-агента<br/>«Container: агентный процесс»<br/>Выбор фреймов, визуальная доводка,<br/>вызов CLI и независимая приёмка"]
+        cli["Инструмент преобразования<br/>«Container: Node.js / TypeScript CLI»<br/>Сборка, компактизация, валидация,<br/>подготовка и применение выгрузки"]
+        store[("Каталог артефактов<br/>«Container: локальная файловая система»<br/>Исходник только для чтения;<br/>черновик, контекст, итог, отчёт")]
+    end
+    operator -->|"Задание, доступы и приёмка"| agent
+    agent -->|"Контекст / предложения"| llm
+    agent -->|"Команды и параметры"| cli
+    cli -->|"Чтение выбранных узлов"| figma
+    cli -->|"Чтение и запись JSON"| store
+    agent -->|"Правки JSON и замечания"| store
+    agent -->|"JSON, ширина, DPR, состояние"| preview
+    preview -->|"Скриншоты и диагностика"| agent
+    cli -->|"Только отдельное применение плана"| services
+    classDef target fill:#e9f1fb,color:#172b4d,stroke:#315b86;
+    classDef external fill:#f4f4f4,color:#202020,stroke:#777;
+    class agent,cli,store target;
+    class operator,figma,llm,preview,services external;
